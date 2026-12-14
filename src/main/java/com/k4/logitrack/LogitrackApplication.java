@@ -7,6 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class LogitrackApplication {
 
+    //Al arrancar, el sistema queda en http://localhost:8080
+    //y la documentacion de Swagger en http://localhost:8080/swagger-ui.html
     public static void main(String[] args) {
         SpringApplication.run(LogitrackApplication.class, args);
     }
