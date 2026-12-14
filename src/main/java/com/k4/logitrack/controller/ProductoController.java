@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+//Rutas para manejar los productos
 @RestController
 @RequestMapping("/api/productos")
 @RequiredArgsConstructor
@@ -26,6 +27,7 @@ public class ProductoController {
 
     private final ProductoService productoService;
 
+    //Crea un producto
     @Operation(summary = "Crear producto")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Producto creado (stock 0 hasta registrar una entrada)"),
@@ -38,6 +40,7 @@ public class ProductoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(productoService.guardar(dto));
     }
 
+    //Cambia un producto
     @Operation(summary = "Actualizar producto")
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
@@ -45,6 +48,7 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.actualizar(dto, id));
     }
 
+    //Lista productos, se puede buscar por categoria o nombre
     @Operation(summary = "Listar productos", description = "Filtros opcionales por categoria o por parte del nombre")
     @GetMapping
     public ResponseEntity<List<ProductoResponseDto>> listar(
@@ -53,6 +57,7 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.listar(categoriaId, nombre));
     }
 
+    //Muestra un solo producto
     @Operation(summary = "Buscar producto por id")
     @ApiResponse(responseCode = "404", description = "El producto no existe")
     @GetMapping("/{id}")
@@ -60,6 +65,7 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.buscarId(id));
     }
 
+    //Borra un producto si no tiene existencias ni movimientos
     @Operation(summary = "Eliminar producto", description = "Solo si no tiene stock ni movimientos")
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")

@@ -5,6 +5,7 @@ import com.k4.logitrack.model.enums.TipoMovimiento;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Lo que se muestra de un movimiento
 public record MovimientoResponseDto(
         Long id,
         LocalDateTime fecha,

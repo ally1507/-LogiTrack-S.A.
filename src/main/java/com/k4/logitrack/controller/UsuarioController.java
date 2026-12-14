@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+//Rutas para manejar los usuarios (asesor y administrador)
 @RestController
 @RequestMapping("/api/usuarios")
 @RequiredArgsConstructor
@@ -26,6 +27,7 @@ public class UsuarioController {
 
     private final UsuarioService usuarioService;
 
+    //Lista usuarios, se puede filtrar por estado y ciudad
     @Operation(summary = "Listar usuarios", description = "Filtros opcionales. Un ASESOR siempre ve solo su sede")
     @GetMapping
     public ResponseEntity<List<UsuarioResponseDto>> listar(
@@ -34,12 +36,14 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.listar(estado, ciudadId));
     }
 
+    //Solicitudes que esperan aprobacion
     @Operation(summary = "Solicitudes pendientes", description = "Atajo de listar con estado=PENDIENTE")
     @GetMapping("/pendientes")
     public ResponseEntity<List<UsuarioResponseDto>> pendientes() {
         return ResponseEntity.ok(usuarioService.listar(EstadoUsuario.PENDIENTE, null));
     }
 
+    //Muestra un solo usuario
     @Operation(summary = "Buscar usuario por id")
     @ApiResponse(responseCode = "404", description = "El usuario no existe")
     @GetMapping("/{id}")
@@ -47,6 +51,7 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.buscarId(id));
     }
 
+    //Acepta una solicitud: el usuario ya puede entrar
     @Operation(summary = "Aprobar solicitud", description = "PENDIENTE -> ACTIVO")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Usuario activado"),
@@ -59,6 +64,7 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.aprobar(id));
     }
 
+    //Rechaza una solicitud y la borra
     @Operation(summary = "Denegar solicitud", description = "PENDIENTE -> se elimina la persona y su usuario")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Solicitud eliminada"),
@@ -70,12 +76,14 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.denegar(id));
     }
 
+    //Desactiva a un usuario (por ejemplo, un despido)
     @Operation(summary = "Inactivar (despido)", description = "ACTIVO -> INACTIVO; deja sus bodegas sin encargado")
     @PatchMapping("/{id}/inactivar")
     public ResponseEntity<UsuarioResponseDto> inactivar(@PathVariable Long id) {
         return ResponseEntity.ok(usuarioService.inactivar(id));
     }
 
+    //Vuelve a activar a un usuario
     @Operation(summary = "Reactivar", description = "INACTIVO -> ACTIVO (recontratacion o vuelta tras inactividad)")
     @PatchMapping("/{id}/reactivar")
     public ResponseEntity<UsuarioResponseDto> reactivar(@PathVariable Long id) {

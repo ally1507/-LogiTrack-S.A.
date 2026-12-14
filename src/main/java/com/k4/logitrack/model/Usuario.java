@@ -58,6 +58,7 @@ public class Usuario extends EntidadAuditable {
     @Column(name = "fecha_gestion")
     private LocalDateTime fechaGestion;
 
+    //Datos del usuario que se anotan en la auditoria
     @Override
     public Map<String, Object> datosAuditoria() {
         Map<String, Object> datos = new LinkedHashMap<>();

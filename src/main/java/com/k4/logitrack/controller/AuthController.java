@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+//Rutas libres para iniciar sesion y registrarse
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
@@ -27,6 +28,7 @@ public class AuthController {
 
     private final AuthService authService;
 
+    //Revisa usuario y contrasena y entrega el pase de entrada (token)
     @Operation(summary = "Iniciar sesion", description = "Valida usuario y contrasena y devuelve el JWT con el rol")
     @SecurityRequirements //publico: no pide token
     @ApiResponses({
@@ -40,6 +42,7 @@ public class AuthController {
         return ResponseEntity.ok(authService.login(dto));
     }
 
+    //Guarda una solicitud de registro que queda esperando aprobacion
     @Operation(summary = "Registrarse", description = "Crea la persona y su usuario en estado PENDIENTE")
     @SecurityRequirements
     @ApiResponses({
@@ -52,6 +55,7 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.registrar(dto));
     }
 
+    //Lista de ciudades para el formulario de registro
     @Operation(summary = "Ciudades del formulario de registro", description = "Lista publica de sedes")
     @SecurityRequirements
     @GetMapping("/ciudades")
@@ -59,6 +63,7 @@ public class AuthController {
         return ResponseEntity.ok(authService.ciudadesDisponibles());
     }
 
+    //Muestra los datos de quien inicio sesion
     @Operation(summary = "Mi perfil", description = "Datos del usuario dueno del token")
     @ApiResponse(responseCode = "401", description = "Sin token o token invalido")
     @GetMapping("/me")

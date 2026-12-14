@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+//Aqui estan las reglas de las ciudades
 @Service
 @RequiredArgsConstructor
 public class CiudadServiceImpl implements CiudadService {
@@ -24,6 +25,7 @@ public class CiudadServiceImpl implements CiudadService {
     private final PersonaRepository personaRepository;
     private final CiudadMapper ciudadMapper;
 
+    //Crea la ciudad
     @Override
     @Transactional
     public CiudadResponseDto guardar(CiudadRequestDto dto) {
@@ -33,6 +35,7 @@ public class CiudadServiceImpl implements CiudadService {
         return ciudadMapper.entityToDto(ciudadRepository.save(ciudadMapper.dtoToEntity(dto)));
     }
 
+    //Cambia la ciudad
     @Override
     @Transactional
     public CiudadResponseDto actualizar(CiudadRequestDto dto, Long id) {
@@ -44,12 +47,14 @@ public class CiudadServiceImpl implements CiudadService {
         return ciudadMapper.entityToDto(ciudadRepository.save(ciudad));
     }
 
+    //Lista todas las ciudades
     @Override
     @Transactional(readOnly = true)
     public List<CiudadResponseDto> listar() {
         return ciudadRepository.findAll().stream().map(ciudadMapper::entityToDto).toList();
     }
 
+    //Busca una ciudad
     @Override
     @Transactional(readOnly = true)
     public CiudadResponseDto buscarId(Long id) {
@@ -70,6 +75,7 @@ public class CiudadServiceImpl implements CiudadService {
         ciudadRepository.delete(ciudad);
     }
 
+    //Busca la ciudad o avisa que no existe
     private Ciudad buscar(Long id) {
         return ciudadRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("La ciudad con id " + id + " no existe"));

@@ -1,5 +1,6 @@
 package com.k4.logitrack.dto.response;
 
+//Lo que se muestra de cada producto movido
 public record DetalleMovimientoResponseDto(
         Long id,
         Long productoId,

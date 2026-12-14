@@ -41,6 +41,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     private final UsuarioMapper usuarioMapper;
     private final UsuarioActual usuarioActual;
 
+    //Lista usuarios con los filtros que lleguen
     @Override
     @Transactional(readOnly = true)
     public List<UsuarioResponseDto> listar(EstadoUsuario estado, Long ciudadId) {
@@ -64,6 +65,7 @@ public class UsuarioServiceImpl implements UsuarioService {
         return usuarios.stream().map(usuarioMapper::entityToDto).toList();
     }
 
+    //Busca un usuario
     @Override
     @Transactional(readOnly = true)
     public UsuarioResponseDto buscarId(Long id) {
@@ -145,11 +147,13 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     // ----------------- validaciones -----------------
 
+    //Busca el usuario o avisa que no existe
     private Usuario buscar(Long id) {
         return usuarioRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("El usuario con id " + id + " no existe"));
     }
 
+    //Revisa que quien hace el cambio tenga permiso sobre ese usuario
     private void validarPuedeGestionar(Usuario actual, Usuario objetivo) {
         if (actual.getId().equals(objetivo.getId())) {
             throw new IllegalArgumentException("No puede gestionar su propia cuenta");
@@ -168,6 +172,7 @@ public class UsuarioServiceImpl implements UsuarioService {
         }
     }
 
+    //Revisa que el usuario este en el estado correcto para la accion
     private void validarEstado(Usuario usuario, EstadoUsuario esperado, String accion) {
         if (usuario.getEstado() != esperado) {
             throw new IllegalArgumentException("No se puede " + accion + " al usuario '" + usuario.getUsername()
@@ -175,10 +180,12 @@ public class UsuarioServiceImpl implements UsuarioService {
         }
     }
 
+    //Dice si dos usuarios son de la misma ciudad
     private boolean mismaSede(Usuario a, Usuario b) {
         return a.getPersona().getCiudad().getId().equals(b.getPersona().getCiudad().getId());
     }
 
+    //Anota quien hizo el cambio y cuando
     private void registrarGestion(Usuario usuario, Usuario gestor) {
         usuario.setGestionadoPor(gestor);
         usuario.setFechaGestion(LocalDateTime.now().withNano(0));

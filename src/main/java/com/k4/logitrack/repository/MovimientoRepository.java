@@ -10,18 +10,23 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Consultas a la tabla de movimientos
 @Repository
 public interface MovimientoRepository extends JpaRepository<Movimiento, Long> {
 
     //Movimientos por rango de fechas (BETWEEN)
     List<Movimiento> findByFechaBetweenOrderByFechaDesc(LocalDateTime desde, LocalDateTime hasta);
 
+    //Movimientos de un tipo
     List<Movimiento> findByTipoOrderByFechaDesc(TipoMovimiento tipo);
 
+    //Movimientos que registro un usuario
     List<Movimiento> findByUsuarioIdOrderByFechaDesc(Long usuarioId);
 
+    //Dice si una bodega ya tuvo movimientos
     boolean existsByBodegaOrigenIdOrBodegaDestinoId(Long bodegaOrigenId, Long bodegaDestinoId);
 
+    //Dice si un usuario ya registro movimientos
     boolean existsByUsuarioId(Long usuarioId);
 
     //Filtro combinado: cada parametro es opcional (si llega null no filtra por ese campo).

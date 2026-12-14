@@ -22,6 +22,7 @@ public class AlcanceBodegas {
 
     private final BodegaRepository bodegaRepository;
 
+    //Bodegas que puede ver el usuario (null = todas)
     public List<Long> idsVisibles(Usuario usuario) {
         return switch (usuario.getRol()) {
             case ADMIN -> null;
@@ -30,17 +31,20 @@ public class AlcanceBodegas {
         };
     }
 
+    //Dice si el usuario puede ver una bodega
     public boolean puedeVer(Usuario usuario, Long bodegaId) {
         List<Long> ids = idsVisibles(usuario);
         return ids == null || ids.contains(bodegaId);
     }
 
+    //Si no puede ver la bodega, se le niega el acceso
     public void validarAcceso(Usuario usuario, Long bodegaId) {
         if (!puedeVer(usuario, bodegaId)) {
             throw new AccessDeniedException("No tiene acceso a la bodega con id " + bodegaId);
         }
     }
 
+    //Saca solo los numeros de id de una lista de bodegas
     private List<Long> ids(List<Bodega> bodegas) {
         return bodegas.stream().map(Bodega::getId).toList();
     }

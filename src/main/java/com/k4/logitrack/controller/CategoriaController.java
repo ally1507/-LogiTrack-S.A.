@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+//Rutas para manejar las categorias de productos
 @RestController
 @RequestMapping("/api/categorias")
 @RequiredArgsConstructor
@@ -24,6 +25,7 @@ public class CategoriaController {
 
     private final CategoriaService categoriaService;
 
+    //Crea una categoria
     @Operation(summary = "Crear categoria")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Categoria creada"),
@@ -35,6 +37,7 @@ public class CategoriaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(categoriaService.guardar(dto));
     }
 
+    //Cambia una categoria
     @Operation(summary = "Actualizar categoria")
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
@@ -42,18 +45,21 @@ public class CategoriaController {
         return ResponseEntity.ok(categoriaService.actualizar(dto, id));
     }
 
+    //Lista todas las categorias
     @Operation(summary = "Listar categorias")
     @GetMapping
     public ResponseEntity<List<CategoriaResponseDto>> listar() {
         return ResponseEntity.ok(categoriaService.listar());
     }
 
+    //Muestra una sola categoria
     @Operation(summary = "Buscar categoria por id")
     @GetMapping("/{id}")
     public ResponseEntity<CategoriaResponseDto> buscarId(@PathVariable Long id) {
         return ResponseEntity.ok(categoriaService.buscarId(id));
     }
 
+    //Borra una categoria si no tiene productos
     @Operation(summary = "Eliminar categoria", description = "Solo si no tiene productos")
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")

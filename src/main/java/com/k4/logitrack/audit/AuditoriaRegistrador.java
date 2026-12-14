@@ -40,6 +40,7 @@ public class AuditoriaRegistrador {
         this.objectMapper = objectMapper;
     }
 
+    //Prepara el registro de auditoria con quien, que y cuando
     public void registrar(TipoOperacion operacion, String entidad, Long entidadId,
                           Map<String, Object> valoresAnteriores, Map<String, Object> valoresNuevos) {
 
@@ -65,6 +66,7 @@ public class AuditoriaRegistrador {
         }
     }
 
+    //Guarda el registro de auditoria en la base de datos
     private void guardar(Auditoria auditoria) {
         EntityManager em = entityManagerFactory.createEntityManager();
         try {
@@ -82,6 +84,7 @@ public class AuditoriaRegistrador {
         }
     }
 
+    //Convierte los datos en texto para poder guardarlos
     private String aJson(Map<String, Object> valores) {
         if (valores == null || valores.isEmpty()) return null;
         return objectMapper.writeValueAsString(valores);

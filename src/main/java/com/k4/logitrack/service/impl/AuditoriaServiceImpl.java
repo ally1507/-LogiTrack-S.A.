@@ -30,6 +30,7 @@ public class AuditoriaServiceImpl implements AuditoriaService {
     private final AuditoriaRepository auditoriaRepository;
     private final AuditoriaMapper auditoriaMapper;
 
+    //Busca cambios con los filtros que lleguen
     @Override
     @Transactional(readOnly = true)
     public List<AuditoriaResponseDto> filtrar(String usuario, TipoOperacion operacion, String entidad,
@@ -46,6 +47,7 @@ public class AuditoriaServiceImpl implements AuditoriaService {
                 .toList();
     }
 
+    //Busca un cambio por su id
     @Override
     @Transactional(readOnly = true)
     public AuditoriaResponseDto buscarId(Long id) {
@@ -63,6 +65,7 @@ public class AuditoriaServiceImpl implements AuditoriaService {
                 .toList();
     }
 
+    //Totales de cambios por tipo, usuario y tabla
     @Override
     @Transactional(readOnly = true)
     public ResumenAuditoriaDto resumen(LocalDateTime desde) {
@@ -80,6 +83,7 @@ public class AuditoriaServiceImpl implements AuditoriaService {
                 .toList();
     }
 
+    //Si el texto llega vacio se toma como si no hubiera filtro
     private String vacioANull(String texto) {
         return texto == null || texto.isBlank() ? null : texto.trim();
     }

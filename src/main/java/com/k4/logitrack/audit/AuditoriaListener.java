@@ -39,6 +39,7 @@ public class AuditoriaListener {
         entidad.setEstadoAnterior(entidad.datosAuditoria());
     }
 
+    //Cuando se crea un registro nuevo, se anota con sus datos
     @PostPersist
     public void alInsertar(EntidadAuditable entidad) {
         Map<String, Object> nuevos = entidad.datosAuditoria();
@@ -46,6 +47,7 @@ public class AuditoriaListener {
         entidad.setEstadoAnterior(nuevos);
     }
 
+    //Cuando se modifica un registro, se anota como estaba antes y como quedo
     @PostUpdate
     public void alActualizar(EntidadAuditable entidad) {
         Map<String, Object> antes = entidad.getEstadoAnterior();
@@ -71,11 +73,13 @@ public class AuditoriaListener {
         entidad.setEstadoAnterior(ahora);
     }
 
+    //Cuando se borra un registro, se anota que datos tenia
     @PostRemove
     public void alEliminar(EntidadAuditable entidad) {
         registrador.getObject().registrar(TipoOperacion.DELETE, nombre(entidad), entidad.getId(), entidad.datosAuditoria(), null);
     }
 
+    //Devuelve el nombre de lo que cambio (Producto, Bodega...)
     private String nombre(EntidadAuditable entidad) {
         return entidad.getClass().getSimpleName();
     }

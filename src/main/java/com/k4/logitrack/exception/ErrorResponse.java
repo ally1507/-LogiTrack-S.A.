@@ -18,6 +18,7 @@ public record ErrorResponse(
         String path,
         Map<String, String> errores
 ) {
+    //Arma la respuesta de error
     public static ErrorResponse of(int status, String errorCode, String message, String path) {
         return new ErrorResponse(LocalDateTime.now(), status, errorCode, message, path, null);
     }

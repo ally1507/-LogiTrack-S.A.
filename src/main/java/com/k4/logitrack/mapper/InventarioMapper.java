@@ -5,6 +5,7 @@ import com.k4.logitrack.model.Inventario;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+//Convierte el inventario en lo que se muestra al usuario
 @Component
 public class InventarioMapper {
 

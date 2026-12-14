@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Rutas de los reportes y del tablero principal (dashboard)
 @RestController
 @RequestMapping("/api/reportes")
 @RequiredArgsConstructor
@@ -25,6 +26,7 @@ public class ReporteController {
 
     private final ReporteService reporteService;
 
+    //Todos los datos del tablero en una sola respuesta
     @Operation(summary = "Dashboard completo",
             description = "Resumen, stock por bodega, mas movidos, por tipo, por dia, ultimos movimientos y stock bajo. "
                     + "El frontend lo consulta cada pocos segundos (tiempo real)")
@@ -34,6 +36,7 @@ public class ReporteController {
         return ResponseEntity.ok(reporteService.dashboard(ciudadId));
     }
 
+    //Totales generales: bodegas, productos, unidades, etc.
     @Operation(summary = "Resumen general",
             description = "Bodegas, unidades, ocupacion, valor del inventario, stock bajo, movimientos de hoy y pendientes")
     @GetMapping("/resumen")
@@ -41,18 +44,21 @@ public class ReporteController {
         return ResponseEntity.ok(reporteService.resumen(ciudadId));
     }
 
+    //Cuanto hay guardado en cada bodega
     @Operation(summary = "Stock total por bodega", description = "Unidades, % de ocupacion y valor por bodega")
     @GetMapping("/stock-bodegas")
     public ResponseEntity<List<StockBodegaDto>> stockPorBodega(@RequestParam(required = false) Long ciudadId) {
         return ResponseEntity.ok(reporteService.stockPorBodega(ciudadId));
     }
 
+    //Cuanto hay guardado en cada ciudad
     @Operation(summary = "Stock total por ciudad (sede)")
     @GetMapping("/stock-ciudades")
     public ResponseEntity<List<StockCiudadDto>> stockPorCiudad() {
         return ResponseEntity.ok(reporteService.stockPorCiudad());
     }
 
+    //Los productos que mas se mueven
     @Operation(summary = "Productos mas movidos", description = "TOP por unidades movidas; rango de fechas opcional")
     @GetMapping("/productos-mas-movidos")
     public ResponseEntity<List<ProductoMovidoDto>> productosMasMovidos(
@@ -63,6 +69,7 @@ public class ReporteController {
         return ResponseEntity.ok(reporteService.productosMasMovidos(limite, desde, hasta, ciudadId));
     }
 
+    //Cuantas entradas, salidas y transferencias hubo
     @Operation(summary = "Movimientos por tipo", description = "Cantidad y unidades de entradas, salidas y transferencias")
     @GetMapping("/movimientos-por-tipo")
     public ResponseEntity<List<MovimientosPorTipoDto>> movimientosPorTipo(
@@ -72,6 +79,7 @@ public class ReporteController {
         return ResponseEntity.ok(reporteService.movimientosPorTipo(desde, hasta, ciudadId));
     }
 
+    //Movimientos de los ultimos dias, para la grafica
     @Operation(summary = "Movimientos por dia", description = "Ultimos N dias (por defecto 7, maximo 90)")
     @GetMapping("/movimientos-por-dia")
     public ResponseEntity<List<MovimientosPorDiaDto>> movimientosPorDia(

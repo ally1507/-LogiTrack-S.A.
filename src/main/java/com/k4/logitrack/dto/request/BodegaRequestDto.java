@@ -3,6 +3,7 @@ package com.k4.logitrack.dto.request;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 
+//Datos que se piden para crear o editar una bodega
 public record BodegaRequestDto(
         @Schema(example = "Bodega Sur Bucaramanga")
         @NotBlank(message = "El nombre es obligatorio")

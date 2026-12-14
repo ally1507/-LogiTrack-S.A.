@@ -34,6 +34,7 @@ public class Producto extends EntidadAuditable {
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
+    //Datos del producto que se anotan en la auditoria
     @Override
     public Map<String, Object> datosAuditoria() {
         Map<String, Object> datos = new LinkedHashMap<>();

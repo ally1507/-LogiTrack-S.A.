@@ -32,6 +32,7 @@ public class ProductoServiceImpl implements ProductoService {
     private final DetalleMovimientoRepository detalleMovimientoRepository;
     private final ProductoMapper productoMapper;
 
+    //Crea el producto
     @Override
     @Transactional
     public ProductoResponseDto guardar(ProductoRequestDto dto) {
@@ -42,6 +43,7 @@ public class ProductoServiceImpl implements ProductoService {
         return productoMapper.entityToDto(producto, 0L);
     }
 
+    //Cambia el producto
     @Override
     @Transactional
     public ProductoResponseDto actualizar(ProductoRequestDto dto, Long id) {
@@ -53,6 +55,7 @@ public class ProductoServiceImpl implements ProductoService {
         return productoMapper.entityToDto(productoRepository.save(producto), stockTotal(id));
     }
 
+    //Lista productos con los filtros que lleguen
     @Override
     @Transactional(readOnly = true)
     public List<ProductoResponseDto> listar(Long categoriaId, String nombre) {
@@ -69,6 +72,7 @@ public class ProductoServiceImpl implements ProductoService {
                 .toList();
     }
 
+    //Busca un producto
     @Override
     @Transactional(readOnly = true)
     public ProductoResponseDto buscarId(Long id) {
@@ -92,15 +96,18 @@ public class ProductoServiceImpl implements ProductoService {
         productoRepository.delete(producto);
     }
 
+    //Suma cuanto hay del producto en todas las bodegas
     private Long stockTotal(Long productoId) {
         return inventarioRepository.sumarCantidadPorProducto(productoId);
     }
 
+    //Busca el producto o avisa que no existe
     private Producto buscar(Long id) {
         return productoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("El producto con id " + id + " no existe"));
     }
 
+    //Busca la categoria o avisa que no existe
     private Categoria buscarCategoria(Long categoriaId) {
         return categoriaRepository.findById(categoriaId)
                 .orElseThrow(() -> new EntityNotFoundException("La categoria con id " + categoriaId + " no existe"));

@@ -47,6 +47,7 @@ public class InventarioServiceImpl implements InventarioService {
         this.stockMinimo = stockMinimo;
     }
 
+    //Lista el inventario por bodega, por ciudad o todo
     @Override
     @Transactional(readOnly = true)
     public List<InventarioResponseDto> listar(Long bodegaId, Long ciudadId) {

@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
+    //Titulo, descripcion y boton para poner el token en Swagger
     @Bean
     public OpenAPI customOpenApi() {
         return new OpenAPI()

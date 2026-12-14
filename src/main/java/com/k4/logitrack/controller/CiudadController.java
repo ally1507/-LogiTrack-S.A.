@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+//Rutas para manejar las ciudades (sedes)
 @RestController
 @RequestMapping("/api/ciudades")
 @RequiredArgsConstructor
@@ -24,6 +25,7 @@ public class CiudadController {
 
     private final CiudadService ciudadService;
 
+    //Crea una ciudad
     @Operation(summary = "Crear ciudad")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Ciudad creada"),
@@ -36,6 +38,7 @@ public class CiudadController {
         return ResponseEntity.status(HttpStatus.CREATED).body(ciudadService.guardar(dto));
     }
 
+    //Cambia una ciudad
     @Operation(summary = "Actualizar ciudad")
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
@@ -43,12 +46,14 @@ public class CiudadController {
         return ResponseEntity.ok(ciudadService.actualizar(dto, id));
     }
 
+    //Lista todas las ciudades
     @Operation(summary = "Listar ciudades")
     @GetMapping
     public ResponseEntity<List<CiudadResponseDto>> listar() {
         return ResponseEntity.ok(ciudadService.listar());
     }
 
+    //Muestra una sola ciudad
     @Operation(summary = "Buscar ciudad por id")
     @ApiResponse(responseCode = "404", description = "La ciudad no existe")
     @GetMapping("/{id}")
@@ -56,6 +61,7 @@ public class CiudadController {
         return ResponseEntity.ok(ciudadService.buscarId(id));
     }
 
+    //Borra una ciudad si no tiene bodegas ni personas
     @Operation(summary = "Eliminar ciudad", description = "Solo si no tiene bodegas ni personas")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Eliminada"),

@@ -7,6 +7,7 @@ import com.k4.logitrack.model.enums.TipoMovimiento;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Lo que se puede hacer con los movimientos
 public interface MovimientoService {
 
     MovimientoResponseDto registrar(MovimientoRequestDto dto);

@@ -27,6 +27,7 @@ public class JwtService {
         this.expiracion = expiracion;
     }
 
+    //Clave secreta con la que se firman los tokens
     private Key getKey() {
         return Keys.hmacShaKeyFor(secreto.getBytes());
     }
@@ -64,6 +65,7 @@ public class JwtService {
         }
     }
 
+    //Minutos que dura el token
     public long getExpiracionMinutos() {
         return expiracion / 60000;
     }

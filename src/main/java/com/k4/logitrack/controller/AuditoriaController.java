@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Rutas para consultar el historial de cambios (solo el administrador)
 @RestController
 @RequestMapping("/api/auditorias")
 @RequiredArgsConstructor
@@ -27,6 +28,7 @@ public class AuditoriaController {
 
     private final AuditoriaService auditoriaService;
 
+    //Busca cambios por usuario, tipo, tabla o fechas
     @Operation(summary = "Consultar / filtrar auditoria",
             description = "Filtros opcionales y combinables. Mas recientes primero. Fechas: 2026-12-01T00:00:00")
     @GetMapping
@@ -40,24 +42,28 @@ public class AuditoriaController {
         return ResponseEntity.ok(auditoriaService.filtrar(usuario, operacion, entidad, desde, hasta, limite));
     }
 
+    //Muestra todo lo que ha hecho un usuario
     @Operation(summary = "Auditorias de un usuario")
     @GetMapping("/usuario/{username}")
     public ResponseEntity<List<AuditoriaResponseDto>> porUsuario(@PathVariable String username) {
         return ResponseEntity.ok(auditoriaService.filtrar(username, null, null, null, null, null));
     }
 
+    //Muestra solo los registros creados, modificados o borrados
     @Operation(summary = "Auditorias por tipo de operacion")
     @GetMapping("/operacion/{operacion}")
     public ResponseEntity<List<AuditoriaResponseDto>> porOperacion(@PathVariable TipoOperacion operacion) {
         return ResponseEntity.ok(auditoriaService.filtrar(null, operacion, null, null, null, null));
     }
 
+    //Muestra todos los cambios de un mismo registro
     @Operation(summary = "Historial completo de un registro", description = "Ej: /entidad/Producto/5")
     @GetMapping("/entidad/{entidad}/{entidadId}")
     public ResponseEntity<List<AuditoriaResponseDto>> historial(@PathVariable String entidad, @PathVariable Long entidadId) {
         return ResponseEntity.ok(auditoriaService.historialDeRegistro(entidad, entidadId));
     }
 
+    //Totales de cambios para ver de un vistazo
     @Operation(summary = "Resumen de auditoria", description = "Conteos por operacion, por usuario y por entidad")
     @GetMapping("/resumen")
     public ResponseEntity<ResumenAuditoriaDto> resumen(
@@ -65,6 +71,7 @@ public class AuditoriaController {
         return ResponseEntity.ok(auditoriaService.resumen(desde));
     }
 
+    //Muestra un cambio en especifico
     @Operation(summary = "Buscar registro de auditoria por id")
     @ApiResponse(responseCode = "404", description = "No existe")
     @GetMapping("/{id}")

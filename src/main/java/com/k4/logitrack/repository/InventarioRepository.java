@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
+//Consultas a la tabla de inventario
 @Repository
 public interface InventarioRepository extends JpaRepository<Inventario, Long> {
 
@@ -26,22 +27,28 @@ public interface InventarioRepository extends JpaRepository<Inventario, Long> {
     Optional<Inventario> bloquearPorBodegaYProducto(@Param("bodegaId") Long bodegaId,
                                                     @Param("productoId") Long productoId);
 
+    //Inventario de una bodega
     List<Inventario> findByBodegaId(Long bodegaId);
 
+    //Inventario de varias bodegas
     List<Inventario> findByBodegaIdIn(List<Long> bodegaIds);
 
     //Inventario de toda una sede (todas las bodegas de la ciudad)
     List<Inventario> findByBodegaCiudadId(Long ciudadId);
 
+    //Donde esta guardado un producto
     List<Inventario> findByProductoId(Long productoId);
 
     //Stock bajo (cantidad < limite) en todas las bodegas o en una
     List<Inventario> findByCantidadLessThanOrderByCantidadAsc(Integer limite);
 
+    //Productos que se acaban en una bodega
     List<Inventario> findByBodegaIdAndCantidadLessThanOrderByCantidadAsc(Long bodegaId, Integer limite);
 
+    //Dice si la bodega todavia tiene mercancia
     boolean existsByBodegaIdAndCantidadGreaterThan(Long bodegaId, Integer cantidad);
 
+    //Dice si el producto todavia tiene existencias
     boolean existsByProductoIdAndCantidadGreaterThan(Long productoId, Integer cantidad);
 
     //Unidades ocupadas en una bodega (para validar la capacidad)

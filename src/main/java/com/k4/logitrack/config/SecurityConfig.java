@@ -55,6 +55,7 @@ public class SecurityConfig {
         return source;
     }
 
+    //Reglas de acceso: que rutas son libres y cuales piden iniciar sesion
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http

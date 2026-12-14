@@ -6,6 +6,7 @@ import com.k4.logitrack.model.enums.EstadoUsuario;
 
 import java.util.List;
 
+//Lo que se puede hacer con los usuarios
 public interface UsuarioService {
 
     List<UsuarioResponseDto> listar(EstadoUsuario estado, Long ciudadId);

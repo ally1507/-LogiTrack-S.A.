@@ -5,6 +5,7 @@ import com.k4.logitrack.model.enums.Rol;
 
 import java.time.LocalDateTime;
 
+//Lo que se muestra de un usuario (nunca la contrasena)
 public record UsuarioResponseDto(
         Long id,
         String username,

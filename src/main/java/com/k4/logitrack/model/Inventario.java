@@ -34,6 +34,7 @@ public class Inventario extends EntidadAuditable {
     @Column(nullable = false)
     private Integer cantidad;
 
+    //Datos del inventario que se anotan en la auditoria
     @Override
     public Map<String, Object> datosAuditoria() {
         Map<String, Object> datos = new LinkedHashMap<>();

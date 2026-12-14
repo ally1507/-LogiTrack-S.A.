@@ -10,6 +10,7 @@ import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
+//Datos que se piden para registrar un movimiento
 @Schema(description = """
         ENTRADA: solo bodegaDestinoId. SALIDA: solo bodegaOrigenId.
         TRANSFERENCIA: bodegaOrigenId y bodegaDestinoId (distintas).

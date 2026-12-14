@@ -46,6 +46,7 @@ public class MovimientoServiceImpl implements MovimientoService {
     private final UsuarioActual usuarioActual;
     private final AlcanceBodegas alcanceBodegas;
 
+    //Revisa todo, mueve las cantidades y guarda el movimiento
     @Override
     @Transactional
     public MovimientoResponseDto registrar(MovimientoRequestDto dto) {
@@ -98,6 +99,7 @@ public class MovimientoServiceImpl implements MovimientoService {
         return movimientoMapper.entityToDto(movimientoRepository.save(movimiento));
     }
 
+    //Lista los movimientos que el usuario puede ver
     @Override
     @Transactional(readOnly = true)
     public List<MovimientoResponseDto> listar(TipoMovimiento tipo, Long bodegaId, Long ciudadId,
@@ -118,6 +120,7 @@ public class MovimientoServiceImpl implements MovimientoService {
                 .toList();
     }
 
+    //Busca un movimiento si el usuario lo puede ver
     @Override
     @Transactional(readOnly = true)
     public MovimientoResponseDto buscarId(Long id) {
@@ -131,6 +134,7 @@ public class MovimientoServiceImpl implements MovimientoService {
 
     // ----------------- reglas del negocio -----------------
 
+    //Revisa que cada tipo tenga las bodegas correctas
     private void validarBodegasSegunTipo(MovimientoRequestDto dto) {
         Long origen = dto.bodegaOrigenId();
         Long destino = dto.bodegaDestinoId();
@@ -156,6 +160,7 @@ public class MovimientoServiceImpl implements MovimientoService {
         }
     }
 
+    //Un producto no puede ir dos veces en el mismo movimiento
     private void validarProductosNoRepetidos(List<DetalleMovimientoRequestDto> detalles) {
         Set<Long> vistos = new HashSet<>();
         for (DetalleMovimientoRequestDto d : detalles) {
@@ -166,6 +171,7 @@ public class MovimientoServiceImpl implements MovimientoService {
         }
     }
 
+    //Revisa que lo que llega quepa en la bodega
     private void validarCapacidad(Bodega destino, List<DetalleMovimientoRequestDto> detalles) {
         long ocupadas = inventarioRepository.sumarCantidadPorBodega(destino.getId());
         long entran = detalles.stream().mapToLong(DetalleMovimientoRequestDto::cantidad).sum();
@@ -218,6 +224,7 @@ public class MovimientoServiceImpl implements MovimientoService {
                 || (m.getBodegaDestino() != null && visibles.contains(m.getBodegaDestino().getId()));
     }
 
+    //Busca la bodega o avisa que no existe
     private Bodega buscarBodega(Long id) {
         return bodegaRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("La bodega con id " + id + " no existe"));

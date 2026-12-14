@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+//Rutas para manejar las bodegas
 @RestController
 @RequestMapping("/api/bodegas")
 @RequiredArgsConstructor
@@ -27,6 +28,7 @@ public class BodegaController {
 
     private final BodegaService bodegaService;
 
+    //Crea una bodega nueva
     @Operation(summary = "Crear bodega", description = "El encargado debe ser un EMPLEADO ACTIVO de la misma ciudad")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Bodega creada"),
@@ -39,6 +41,7 @@ public class BodegaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(bodegaService.guardar(dto));
     }
 
+    //Cambia los datos de una bodega
     @Operation(summary = "Actualizar bodega", description = "La capacidad no puede quedar por debajo de lo almacenado")
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
@@ -46,6 +49,7 @@ public class BodegaController {
         return ResponseEntity.ok(bodegaService.actualizar(dto, id));
     }
 
+    //Lista las bodegas que el usuario puede ver
     @Operation(summary = "Listar bodegas", description = "Filtro opcional por ciudad (sede)")
     @GetMapping
     public ResponseEntity<List<BodegaResponseDto>> listar(
@@ -53,6 +57,7 @@ public class BodegaController {
         return ResponseEntity.ok(bodegaService.listar(ciudadId));
     }
 
+    //Lista corta de bodegas a donde se puede enviar mercancia
     @Operation(summary = "Destinos para transferencias",
             description = "Todas las bodegas con id, nombre y ciudad (sin inventario). Lo usa el formulario de movimientos")
     @GetMapping("/destinos")
@@ -60,12 +65,14 @@ public class BodegaController {
         return ResponseEntity.ok(bodegaService.listarDestinos());
     }
 
+    //Bodegas de una ciudad
     @Operation(summary = "Bodegas de una ciudad (sede)")
     @GetMapping("/ciudad/{ciudadId}")
     public ResponseEntity<List<BodegaResponseDto>> porCiudad(@PathVariable Long ciudadId) {
         return ResponseEntity.ok(bodegaService.listar(ciudadId));
     }
 
+    //Muestra una sola bodega
     @Operation(summary = "Buscar bodega por id")
     @ApiResponses({
             @ApiResponse(responseCode = "403", description = "La bodega no esta en su alcance"),
@@ -76,6 +83,7 @@ public class BodegaController {
         return ResponseEntity.ok(bodegaService.buscarId(id));
     }
 
+    //Borra una bodega si esta vacia
     @Operation(summary = "Eliminar bodega", description = "Solo si esta vacia y no tiene movimientos")
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")

@@ -5,6 +5,7 @@ import com.k4.logitrack.dto.response.ProductoResponseDto;
 
 import java.util.List;
 
+//Lo que se puede hacer con los productos
 public interface ProductoService {
 
     ProductoResponseDto guardar(ProductoRequestDto dto);

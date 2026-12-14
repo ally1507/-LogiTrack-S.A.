@@ -7,6 +7,7 @@ import com.k4.logitrack.model.enums.TipoOperacion;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Lo que se puede hacer con la auditoria
 public interface AuditoriaService {
 
     List<AuditoriaResponseDto> filtrar(String usuario, TipoOperacion operacion, String entidad,

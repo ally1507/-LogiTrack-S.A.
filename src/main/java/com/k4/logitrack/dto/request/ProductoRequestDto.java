@@ -5,6 +5,7 @@ import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
+//Datos que se piden para crear o editar un producto
 public record ProductoRequestDto(
         @Schema(example = "Licuadora 10 velocidades")
         @NotBlank(message = "El nombre es obligatorio")

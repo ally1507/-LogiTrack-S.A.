@@ -6,6 +6,7 @@ import com.k4.logitrack.dto.response.BodegaResponseDto;
 
 import java.util.List;
 
+//Lo que se puede hacer con las bodegas
 public interface BodegaService {
 
     BodegaResponseDto guardar(BodegaRequestDto dto);

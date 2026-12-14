@@ -25,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+//Aqui estan las reglas de las bodegas
 @Service
 @RequiredArgsConstructor
 public class BodegaServiceImpl implements BodegaService {
@@ -38,6 +39,7 @@ public class BodegaServiceImpl implements BodegaService {
     private final UsuarioActual usuarioActual;
     private final AlcanceBodegas alcanceBodegas;
 
+    //Crea la bodega revisando ciudad y encargado
     @Override
     @Transactional
     public BodegaResponseDto guardar(BodegaRequestDto dto) {
@@ -51,6 +53,7 @@ public class BodegaServiceImpl implements BodegaService {
         return bodegaMapper.entityToDto(bodega, 0L);
     }
 
+    //Cambia la bodega revisando que los datos tengan sentido
     @Override
     @Transactional
     public BodegaResponseDto actualizar(BodegaRequestDto dto, Long id) {
@@ -91,6 +94,7 @@ public class BodegaServiceImpl implements BodegaService {
                 .toList();
     }
 
+    //Busca una bodega si el usuario la puede ver
     @Override
     @Transactional(readOnly = true)
     public BodegaResponseDto buscarId(Long id) {
@@ -129,11 +133,13 @@ public class BodegaServiceImpl implements BodegaService {
         bodegaRepository.delete(bodega);
     }
 
+    //Busca la bodega o avisa que no existe
     private Bodega buscar(Long id) {
         return bodegaRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("La bodega con id " + id + " no existe"));
     }
 
+    //Busca la ciudad o avisa que no existe
     private Ciudad buscarCiudad(Long ciudadId) {
         return ciudadRepository.findById(ciudadId)
                 .orElseThrow(() -> new EntityNotFoundException("La ciudad con id " + ciudadId + " no existe"));

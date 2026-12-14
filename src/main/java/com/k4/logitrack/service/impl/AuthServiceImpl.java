@@ -31,6 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Aqui se hace el inicio de sesion y el registro
 @Service
 public class AuthServiceImpl implements AuthService {
 
@@ -148,12 +149,14 @@ public class AuthServiceImpl implements AuthService {
         return usuarioMapper.entityToDto(usuarioRepository.save(usuario));
     }
 
+    //Datos de quien inicio sesion
     @Override
     @Transactional(readOnly = true)
     public UsuarioResponseDto perfilActual() {
         return usuarioMapper.entityToDto(usuarioActual.obtener());
     }
 
+    //Ciudades para el formulario de registro
     @Override
     @Transactional(readOnly = true)
     public List<CiudadResponseDto> ciudadesDisponibles() {
@@ -167,6 +170,7 @@ public class AuthServiceImpl implements AuthService {
         return usuario.getFechaRegistro();
     }
 
+    //Marca al usuario como el que esta haciendo los cambios
     private void autenticarEnContexto(Usuario usuario) {
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
                 usuario.getUsername(), null,

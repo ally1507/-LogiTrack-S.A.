@@ -8,6 +8,7 @@ import lombok.Setter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+//Tabla categoria: grupo al que pertenece un producto
 @Entity
 @Table(name = "categoria")
 @Getter @Setter
@@ -24,6 +25,7 @@ public class Categoria extends EntidadAuditable {
     @Column(length = 200)
     private String descripcion;
 
+    //Datos de la categoria que se anotan en la auditoria
     @Override
     public Map<String, Object> datosAuditoria() {
         Map<String, Object> datos = new LinkedHashMap<>();

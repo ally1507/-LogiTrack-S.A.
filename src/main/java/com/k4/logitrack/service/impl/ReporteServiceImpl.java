@@ -60,6 +60,7 @@ public class ReporteServiceImpl implements ReporteService {
         this.stockMinimo = stockMinimo;
     }
 
+    //Totales generales segun lo que el usuario puede ver
     @Override
     @Transactional(readOnly = true)
     public ResumenGeneralDto resumen(Long ciudadId) {
@@ -88,6 +89,7 @@ public class ReporteServiceImpl implements ReporteService {
                 pendientes(actual));
     }
 
+    //Cuanto hay en cada bodega
     @Override
     @Transactional(readOnly = true)
     public List<StockBodegaDto> stockPorBodega(Long ciudadId) {
@@ -111,6 +113,7 @@ public class ReporteServiceImpl implements ReporteService {
         return resultado;
     }
 
+    //Los productos que mas se mueven
     @Override
     @Transactional(readOnly = true)
     public List<ProductoMovidoDto> productosMasMovidos(Integer limite, LocalDateTime desde, LocalDateTime hasta, Long ciudadId) {
@@ -165,6 +168,7 @@ public class ReporteServiceImpl implements ReporteService {
         return resultado;
     }
 
+    //Junta todos los datos del tablero en una sola respuesta
     @Override
     @Transactional(readOnly = true)
     public DashboardDto dashboard(Long ciudadId) {
@@ -211,6 +215,7 @@ public class ReporteServiceImpl implements ReporteService {
         return deCiudad.stream().filter(visibles::contains).toList();
     }
 
+    //Calcula cuanto hay en cada bodega y que tan llena esta
     private List<StockBodegaDto> stockPorBodega(List<Long> ids) {
         return inventarioRepository.reporteStockPorBodega(ids == null, lista(ids)).stream()
                 .map(f -> {
@@ -222,6 +227,7 @@ public class ReporteServiceImpl implements ReporteService {
                 .toList();
     }
 
+    //Movimientos que el usuario puede ver en un rango de fechas
     private List<Movimiento> movimientosVisibles(List<Long> ids, LocalDateTime desde, LocalDateTime hasta) {
         return movimientoRepository.filtrar(null, null, null, desde, hasta).stream()
                 .filter(m -> ids == null
@@ -242,6 +248,7 @@ public class ReporteServiceImpl implements ReporteService {
         return null;
     }
 
+    //Texto que dice que se esta viendo (todo, una ciudad, mis bodegas)
     private String descripcionAlcance(Usuario actual, Long ciudadId) {
         String base = switch (actual.getRol()) {
             case ADMIN -> "Todas las sedes";
@@ -256,15 +263,18 @@ public class ReporteServiceImpl implements ReporteService {
         return ids == null || ids.isEmpty() ? List.of(-1L) : ids;
     }
 
+    //Calcula un porcentaje sin dividir entre cero
     private double porcentaje(long parte, long total) {
         if (total == 0) return 0;
         return Math.round(parte * 10000.0 / total) / 100.0;
     }
 
+    //Convierte un numero a entero largo
     private long aLong(Object valor) {
         return valor == null ? 0L : ((Number) valor).longValue();
     }
 
+    //Convierte un numero a dinero con decimales
     private BigDecimal aBigDecimal(Object valor) {
         if (valor == null) return BigDecimal.ZERO;
         if (valor instanceof BigDecimal numero) return numero;

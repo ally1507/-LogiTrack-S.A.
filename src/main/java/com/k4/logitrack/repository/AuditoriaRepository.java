@@ -11,13 +11,17 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Consultas a la tabla de auditoria
 @Repository
 public interface AuditoriaRepository extends JpaRepository<Auditoria, Long> {
 
+    //Cambios de un usuario, del mas reciente al mas viejo
     List<Auditoria> findByUsuarioOrderByFechaHoraDesc(String usuario);
 
+    //Cambios de un tipo (crear, modificar o borrar)
     List<Auditoria> findByOperacionOrderByFechaHoraDesc(TipoOperacion operacion);
 
+    //Todos los cambios de un mismo registro
     List<Auditoria> findByEntidadAndEntidadIdOrderByFechaHoraDesc(String entidad, Long entidadId);
 
     //Filtro combinado: usuario, operacion, entidad y rango de fechas (todos opcionales)

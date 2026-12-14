@@ -1,5 +1,6 @@
 package com.k4.logitrack.dto.response;
 
+//Lo que se muestra de una bodega
 public record BodegaResponseDto(
         Long id,
         String nombre,

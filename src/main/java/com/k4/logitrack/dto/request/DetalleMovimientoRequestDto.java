@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+//Un producto y su cantidad dentro de un movimiento
 public record DetalleMovimientoRequestDto(
         @Schema(example = "1")
         @NotNull(message = "El producto es obligatorio")

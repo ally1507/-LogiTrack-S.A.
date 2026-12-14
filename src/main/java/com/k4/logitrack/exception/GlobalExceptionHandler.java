@@ -78,6 +78,7 @@ public class GlobalExceptionHandler {
                 "El valor '" + ex.getValue() + "' no es valido para el parametro '" + ex.getName() + "'", request);
     }
 
+    //Falta un dato obligatorio en la ruta
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<ErrorResponse> handlerParametroFaltante(MissingServletRequestParameterException ex, HttpServletRequest request) {
         return respuesta(HttpStatus.BAD_REQUEST, "MISSING_PARAMETER",
@@ -86,6 +87,7 @@ public class GlobalExceptionHandler {
 
     // ---------------- 401 / 403 ----------------
 
+    //Usuario o contrasena incorrectos
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ErrorResponse> handlerCredenciales(BadCredentialsException ex, HttpServletRequest request) {
         return respuesta(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", ex.getMessage(), request);
@@ -108,16 +110,19 @@ public class GlobalExceptionHandler {
 
     // ---------------- 404 ----------------
 
+    //Lo que se busca no existe
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<ErrorResponse> handlerNoEncontrado(EntityNotFoundException ex, HttpServletRequest request) {
         return respuesta(HttpStatus.NOT_FOUND, "RESOURCE_NOT_FOUND", ex.getMessage(), request);
     }
 
+    //La ruta no existe
     @ExceptionHandler({NoHandlerFoundException.class, NoResourceFoundException.class})
     public ResponseEntity<ErrorResponse> handlerRutaNoExiste(Exception ex, HttpServletRequest request) {
         return respuesta(HttpStatus.NOT_FOUND, "ROUTE_NOT_FOUND", "La ruta no existe o esta incompleta", request);
     }
 
+    //La ruta existe pero no acepta esa accion
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ErrorResponse> handlerMetodo(HttpRequestMethodNotSupportedException ex, HttpServletRequest request) {
         return respuesta(HttpStatus.METHOD_NOT_ALLOWED, "METHOD_NOT_ALLOWED",
@@ -135,6 +140,7 @@ public class GlobalExceptionHandler {
 
     // ---------------- 500 ----------------
 
+    //Cualquier otro error inesperado
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handlerGeneral(Exception ex, HttpServletRequest request) {
         log.error("Error no controlado en {}", request.getRequestURI(), ex);
@@ -142,6 +148,7 @@ public class GlobalExceptionHandler {
                 "Error interno del servidor, contacte al administrador", request);
     }
 
+    //Arma la respuesta de error con el mismo formato siempre
     private ResponseEntity<ErrorResponse> respuesta(HttpStatus status, String codigo, String mensaje, HttpServletRequest request) {
         return ResponseEntity.status(status)
                 .body(ErrorResponse.of(status.value(), codigo, mensaje, request.getRequestURI()));

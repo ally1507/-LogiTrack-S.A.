@@ -8,6 +8,7 @@ import lombok.Setter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+//Tabla bodega: lugar donde se guardan los productos
 @Entity
 @Table(name = "bodega")
 @Getter @Setter
@@ -38,6 +39,7 @@ public class Bodega extends EntidadAuditable {
     @JoinColumn(name = "encargado_id")
     private Usuario encargado;
 
+    //Datos de la bodega que se anotan en la auditoria
     @Override
     public Map<String, Object> datosAuditoria() {
         Map<String, Object> datos = new LinkedHashMap<>();

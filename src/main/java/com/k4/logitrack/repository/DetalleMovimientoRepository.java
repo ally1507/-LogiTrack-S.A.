@@ -10,9 +10,11 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Consultas al detalle de los movimientos (se usan en los reportes)
 @Repository
 public interface DetalleMovimientoRepository extends JpaRepository<DetalleMovimiento, Long> {
 
+    //Dice si un producto ya fue movido alguna vez
     boolean existsByProductoId(Long productoId);
 
     /**

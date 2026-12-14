@@ -1,5 +1,6 @@
 package com.k4.logitrack.dto.response;
 
+//Lo que se muestra del inventario: bodega, producto y cantidad
 public record InventarioResponseDto(
         Long id,
         Long bodegaId,

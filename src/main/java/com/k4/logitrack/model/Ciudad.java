@@ -8,6 +8,7 @@ import lombok.Setter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+//Tabla ciudad: cada sede de la empresa
 @Entity
 @Table(name = "ciudad")
 @Getter @Setter
@@ -24,6 +25,7 @@ public class Ciudad extends EntidadAuditable {
     @Column(nullable = false, length = 60)
     private String departamento;
 
+    //Datos de la ciudad que se anotan en la auditoria
     @Override
     public Map<String, Object> datosAuditoria() {
         Map<String, Object> datos = new LinkedHashMap<>();

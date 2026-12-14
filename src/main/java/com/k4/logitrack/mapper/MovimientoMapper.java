@@ -9,9 +9,11 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+//Convierte un movimiento en lo que se muestra al usuario
 @Component
 public class MovimientoMapper {
 
+    //Movimiento completo con sus productos
     public MovimientoResponseDto entityToDto(Movimiento movimiento) {
         if (movimiento == null) return null;
         Bodega origen = movimiento.getBodegaOrigen();
@@ -39,6 +41,7 @@ public class MovimientoMapper {
                 detalles);
     }
 
+    //Un producto del movimiento con cuanto habia antes y despues
     public DetalleMovimientoResponseDto detalleToDto(DetalleMovimiento d) {
         if (d == null) return null;
         return new DetalleMovimientoResponseDto(

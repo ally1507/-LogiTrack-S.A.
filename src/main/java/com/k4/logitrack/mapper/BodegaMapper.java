@@ -7,6 +7,7 @@ import com.k4.logitrack.model.Ciudad;
 import com.k4.logitrack.model.Usuario;
 import org.springframework.stereotype.Component;
 
+//Pasa los datos de bodega del formulario a la base de datos y al reves
 @Component
 public class BodegaMapper {
 
@@ -18,6 +19,7 @@ public class BodegaMapper {
         return bodega;
     }
 
+    //Convierte la bodega en lo que se muestra, con cuanto tiene ocupado
     public BodegaResponseDto entityToDto(Bodega bodega, Long unidadesOcupadas) {
         if (bodega == null) return null;
         Usuario encargado = bodega.getEncargado();
@@ -33,6 +35,7 @@ public class BodegaMapper {
                 encargado == null ? null : encargado.getPersona().getNombre() + " " + encargado.getPersona().getApellido());
     }
 
+    //Copia los datos nuevos sobre la bodega existente
     public void updateEntityFromDto(BodegaRequestDto dto, Bodega bodega, Ciudad ciudad, Usuario encargado) {
         if (dto == null || bodega == null) return;
         bodega.setNombre(dto.nombre().trim());

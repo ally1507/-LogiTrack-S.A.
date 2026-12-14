@@ -30,6 +30,7 @@ public abstract class EntidadAuditable {
     @Transient
     private Map<String, Object> estadoAnterior;
 
+    //Cada tabla dice cual es su id
     public abstract Long getId();
 
     /**
@@ -38,10 +39,12 @@ public abstract class EntidadAuditable {
      */
     public abstract Map<String, Object> datosAuditoria();
 
+    //Como estaba el registro antes del cambio
     public Map<String, Object> getEstadoAnterior() {
         return estadoAnterior;
     }
 
+    //Guarda como estaba el registro antes del cambio
     public void setEstadoAnterior(Map<String, Object> estadoAnterior) {
         this.estadoAnterior = estadoAnterior;
     }

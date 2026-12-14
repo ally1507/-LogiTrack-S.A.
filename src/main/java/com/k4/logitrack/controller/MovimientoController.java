@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Rutas para registrar y consultar entradas, salidas y transferencias
 @RestController
 @RequestMapping("/api/movimientos")
 @RequiredArgsConstructor
@@ -29,6 +30,7 @@ public class MovimientoController {
 
     private final MovimientoService movimientoService;
 
+    //Registra un movimiento y actualiza las cantidades
     @Operation(summary = "Registrar movimiento",
             description = "ADMIN en cualquier bodega; EMPLEADO solo desde sus bodegas. El usuario sale del token")
     @ApiResponses({
@@ -43,6 +45,7 @@ public class MovimientoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(movimientoService.registrar(dto));
     }
 
+    //Lista los movimientos con filtros opcionales
     @Operation(summary = "Listar / filtrar movimientos",
             description = "Todos los filtros son opcionales. Fechas en formato 2026-12-01T00:00:00 (BETWEEN desde-hasta)")
     @GetMapping
@@ -57,6 +60,7 @@ public class MovimientoController {
         return ResponseEntity.ok(movimientoService.listar(tipo, bodegaId, ciudadId, desde, hasta));
     }
 
+    //Movimientos entre dos fechas
     @Operation(summary = "Movimientos por rango de fechas (BETWEEN)")
     @GetMapping("/rango")
     public ResponseEntity<List<MovimientoResponseDto>> porRango(
@@ -65,6 +69,7 @@ public class MovimientoController {
         return ResponseEntity.ok(movimientoService.listar(null, null, null, desde, hasta));
     }
 
+    //Muestra un movimiento con su detalle
     @Operation(summary = "Buscar movimiento por id", description = "Incluye el detalle con el stock antes y despues")
     @GetMapping("/{id}")
     public ResponseEntity<MovimientoResponseDto> buscarId(@PathVariable Long id) {

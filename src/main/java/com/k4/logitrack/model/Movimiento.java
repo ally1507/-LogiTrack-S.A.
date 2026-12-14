@@ -55,11 +55,13 @@ public class Movimiento extends EntidadAuditable {
     @OneToMany(mappedBy = "movimiento", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetalleMovimiento> detalles = new ArrayList<>();
 
+    //Agrega un producto al movimiento
     public void agregarDetalle(DetalleMovimiento detalle) {
         detalle.setMovimiento(this);
         detalles.add(detalle);
     }
 
+    //Datos del movimiento que se anotan en la auditoria
     @Override
     public Map<String, Object> datosAuditoria() {
         Map<String, Object> datos = new LinkedHashMap<>();

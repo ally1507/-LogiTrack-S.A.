@@ -5,6 +5,7 @@ import com.k4.logitrack.dto.response.CiudadResponseDto;
 
 import java.util.List;
 
+//Lo que se puede hacer con las ciudades
 public interface CiudadService {
 
     CiudadResponseDto guardar(CiudadRequestDto dto);

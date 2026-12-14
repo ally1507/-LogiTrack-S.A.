@@ -20,6 +20,7 @@ public class UsuarioActual {
 
     private final UsuarioRepository usuarioRepository;
 
+    //Busca el usuario que inicio sesion
     public Usuario obtener() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null || auth.getName() == null) {
@@ -29,10 +30,12 @@ public class UsuarioActual {
                 .orElseThrow(() -> new BadCredentialsException("El usuario del token ya no existe"));
     }
 
+    //Dice si es administrador
     public boolean esAdmin(Usuario usuario) {
         return usuario.getRol() == Rol.ADMIN;
     }
 
+    //Dice si es empleado
     public boolean esEmpleado(Usuario usuario) {
         return usuario.getRol() == Rol.EMPLEADO;
     }

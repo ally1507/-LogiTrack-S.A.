@@ -5,6 +5,7 @@ import com.k4.logitrack.dto.response.CategoriaResponseDto;
 
 import java.util.List;
 
+//Lo que se puede hacer con las categorias
 public interface CategoriaService {
 
     CategoriaResponseDto guardar(CategoriaRequestDto dto);

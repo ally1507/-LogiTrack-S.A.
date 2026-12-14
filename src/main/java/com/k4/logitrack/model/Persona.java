@@ -45,6 +45,7 @@ public class Persona extends EntidadAuditable {
     @JoinColumn(name = "ciudad_id", nullable = false)
     private Ciudad ciudad;
 
+    //Datos de la persona que se anotan en la auditoria
     @Override
     public Map<String, Object> datosAuditoria() {
         Map<String, Object> datos = new LinkedHashMap<>();

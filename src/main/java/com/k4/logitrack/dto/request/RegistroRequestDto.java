@@ -4,6 +4,7 @@ import com.k4.logitrack.model.enums.Rol;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 
+//Datos del formulario de registro
 @Schema(description = "Formulario de registro: la cuenta queda PENDIENTE hasta que un asesor la apruebe")
 public record RegistroRequestDto(
         @Schema(example = "1098765432")

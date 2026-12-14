@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+//Datos que se piden para crear o editar una categoria
 public record CategoriaRequestDto(
         @Schema(example = "Papeleria")
         @NotBlank(message = "El nombre es obligatorio")

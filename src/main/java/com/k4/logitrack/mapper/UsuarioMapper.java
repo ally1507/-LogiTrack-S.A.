@@ -7,6 +7,7 @@ import com.k4.logitrack.model.Persona;
 import com.k4.logitrack.model.Usuario;
 import org.springframework.stereotype.Component;
 
+//Convierte los datos del usuario y su persona
 @Component
 public class UsuarioMapper {
 

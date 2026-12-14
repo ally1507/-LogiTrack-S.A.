@@ -9,6 +9,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
 
+//Convierte un cambio guardado en lo que se muestra al usuario
 @Component
 @RequiredArgsConstructor
 public class AuditoriaMapper {

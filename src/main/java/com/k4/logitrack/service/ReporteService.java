@@ -5,6 +5,7 @@ import com.k4.logitrack.dto.response.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
+//Lo que se puede consultar en los reportes
 public interface ReporteService {
 
     ResumenGeneralDto resumen(Long ciudadId);
