@@ -33,7 +33,7 @@ CREATE USER IF NOT EXISTS 'logitrack'@'localhost' IDENTIFIED BY '1234';
 GRANT ALL ON logitrack_db.* TO 'logitrack'@'localhost';
 ```
 
-No hay que ejecutar scripts a mano: al arrancar, Spring ejecuta `schema.sql` (crea las tablas con
+al arrancar, Spring ejecuta `schema.sql` (crea las tablas con
 `CREATE TABLE IF NOT EXISTS`) y `data.sql` (carga datos de prueba con `INSERT IGNORE`).
 Se pueden ejecutar en cada arranque sin borrar la información existente.
 
